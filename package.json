@@ -1,0 +1,57 @@
+{
+  "name": "dsh-wechat-writing-local",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "微信公众号工作台：本机文章草稿、AI 写作协助与公众号排版预览，不接入账号、不自动发布。",
+  "author": "sara2398",
+  "license": "MIT",
+  "main": "./dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "dsh/index.js",
+    "lib",
+    "src/core.mjs",
+    "src/store.mjs",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-desktop-workbenches",
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-workbench-package.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sara2398/wechat-article-workbench.git"
+  }
+}
